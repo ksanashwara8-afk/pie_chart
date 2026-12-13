@@ -1,10 +1,8 @@
 const r = require("raylib");
 
-function calculatePercentage(total, amount) {
-    return (amount / total) * 100;
-}
+const calculatePercentage = (total, amount) => (amount / total) * 100;
 
-function createPortion(name, total, amount) {
+const createPortion = (name, total, amount) => {
     return {
         name: name,
         total: total,
@@ -12,9 +10,9 @@ function createPortion(name, total, amount) {
         percentage: calculatePercentage(total, amount),
         startAngle: 0,
     };
-}
+};
 
-function drawPortion(startAngle, endAngle, color) {
+const drawPortion = (startAngle, endAngle, color) => {
     r.DrawCircleSector(
         { x: 300, y: 200 },
         120,
@@ -23,17 +21,17 @@ function drawPortion(startAngle, endAngle, color) {
         20,
         color,
     );
-}
+};
 
-function drawText(expense, x, y, color) {
+const drawText = (expense, x, y, color) => {
     r.DrawText(`${expense.name} : ${expense.percentage}%`, x, y, 18, color);
-}
+};
 
-function moveAngle(expense) {
+const moveAngle = (expense) => {
     if (expense.startAngle <= expense.percentage * 3.6) {
         expense.startAngle += 1;
     }
-}
+};
 
 module.exports = {
     createPortion,

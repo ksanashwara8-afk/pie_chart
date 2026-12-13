@@ -1,11 +1,11 @@
 const r = require("raylib");
 const g = require("./geometry");
 
-function running() {
+const running = () => {
     return !r.WindowShouldClose();
-}
+};
 
-function setup(world) {
+const setup = (world) => {
     const w = {
         width: 700,
         height: 500,
@@ -21,15 +21,15 @@ function setup(world) {
     world.savings = g.createPortion("savings", 10000, 3000);
 
     return world;
-}
+};
 
-function update(world) {
+const update = (world) => {
     g.moveAngle(world.food);
     g.moveAngle(world.travel);
     g.moveAngle(world.savings);
-}
+};
 
-function draw(world) {
+const draw = (world) => {
     r.BeginDrawing();
     r.ClearBackground(r.BLACK);
 
@@ -52,11 +52,11 @@ function draw(world) {
     g.drawText(world.savings, 500, 460, r.GREEN);
 
     r.EndDrawing();
-}
+};
 
-function teardown() {
+const teardown = () => {
     r.CloseWindow();
-}
+};
 
 module.exports = {
     running,
