@@ -1,18 +1,17 @@
-const sketch = require("./sketch");
-const r = require("raylib");
+const chart = require("./chart");
 
 const loop = (world) => {
-    while (sketch.running()) {
-        sketch.update(world);
-        sketch.draw(world);
+    while (chart.running()) {
+        chart.update(world);
+        chart.draw(world);
     }
 };
 
 const main = () => {
     const world = {};
-    sketch.setup(world);
+    chart.setup(world);
     loop(world);
-    sketch.teardown();
+    chart.teardown();
 };
 
 main();
